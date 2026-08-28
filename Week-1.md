@@ -31,7 +31,7 @@
 ***
 
 ## **Benefits of OSI**
-*assists in protocol design
-*OSI is standard for networking, allows for scalability/innovation and managing complexity
-*isolates capability/technology errors so they don't effect other layers
+* assists in protocol design
+* OSI is standard for networking, allows for scalability/innovation and managing complexity
+* isolates capability/technology errors so they don't effect other layers
 * provides a common language to describe networking
