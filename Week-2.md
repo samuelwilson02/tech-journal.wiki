@@ -1,7 +1,7 @@
 ## Types of Networks
 * **LAN** - Local Area Network (building)
 * **WAN** - Wide "           " (satellite)
-* **PAN** - Personal "          " (around a person
+* **PAN** - Personal "          " (around a person)
 * **MAN** - Metropolitan "         " (city)
 * Many other "-ANs" exist at different scales
 
