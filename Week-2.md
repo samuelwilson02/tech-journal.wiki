@@ -8,7 +8,7 @@
 ### How a LAN works
 * Connects devices in a bounded area (campus, room, etc.)
 * Uses Ethernet or Wi-Fi to communicate
-**Topology** - the architecture/layout of a network
+* **Topology** - the architecture/layout of a network
 * Bus - devices strung one t the next in a line; simple but no redundancy
 * Ring - similar to bus but forms a loop; one-way traffic means no collisions, predictable but not efficient
 * Mesh - every device connected to each other, lots of redundancy but not efficient, non-scalable, expensive
