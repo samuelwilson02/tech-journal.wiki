@@ -1,9 +1,9 @@
 ## Types of Networks
-**LAN** - Local Area Network (building)
-**WAN** - Wide "           " (satellite)
-**PAN** - Personal "          " (around a person
-**MAN** - Metropolitan "         " (city)
-Many other "-ANs" exist at different scales
+* **LAN** - Local Area Network (building)
+* **WAN** - Wide "           " (satellite)
+* **PAN** - Personal "          " (around a person
+* **MAN** - Metropolitan "         " (city)
+* Many other "-ANs" exist at different scales
 
 ### How a LAN works
 * Connects devices in a bounded area (campus, room, etc.)
