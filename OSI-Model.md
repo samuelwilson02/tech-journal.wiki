@@ -1,0 +1,1 @@
+![alt](url) https://blog.smartbuildingsacademy.com/hubfs/Imported_Blog_Media/OSI-Model.png
