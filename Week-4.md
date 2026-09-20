@@ -23,5 +23,13 @@
 * all 0s in the Host ID = the network address itself -> cannot be assigned to a host
 * all 1s in the Host ID = the broadcast address -> cannot be assigned to a host
 * smaller networks are easier to manage and less complicated
-| **Class** | **Starting Range** | **Default Prefix** | **Typical Use** |
-| --- | --- | --- | --- |
+
+| **Class**| **Range** | **Default Prefix** | **Typical Use** |
+| :--- | :--- | :--- | :--- |
+| A | 1.0.0.0 - 127.255.255.255 | /8 | ISPs, large corporations |
+| B | 128.0.0.0 - 191.255.255.255 | /16 | universities, large businesses |
+| C | 192.0.0.0 - 223.255.255.255 | /24 | small businesses, home networks |
+| D/E | -- | -- | Exist but not applicable, multicast/experimental |
+## **Reserved Ranges**
+* 127.0.0.0/8 - Loopback (used to test if your own NIC/network stack is working - e.g. 127.0.0.1)
+* 169.254.0.0/16 - link-local (auto assigned when no DHCP is available; local hosts only, not routable
