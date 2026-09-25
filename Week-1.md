@@ -18,13 +18,13 @@
 ## **OSI Model**
 * 7 layers
 1. **Physical** - sends bits over the actual media (copper wires/ethernet, fiber optic, radio waves)
-2. **Data Link** - defiens how packets get onto the media; handles collisions and confirms the recipient is ready to receive
-3. **Network** - IP addresses of sender/reciever
+2. **Data Link** - defines how packets get onto the media; handles collisions and confirms the recipient is ready to receive
+3. **Network** - IP addresses of sender/receiver
 4. **Transport** - port numbers tell the receiver what the data is for; sender and receiver need to agree on ports
 * examples - port 80 = HTTP (older websites), 25 = SMTP (email), 22 = SSH (secure shell)
-5. **Session **- sets up/tears down the connection; establishes the relationship
-6. **Presentation **- compression, encryption, encoding
-7. **Application **- the computer sending/receiving the data
+5. **Session**- sets up/tears down the connection; establishes the relationship
+6. **Presentation** - compression, encryption, encoding
+7. **Application** - the computer sending/receiving the data
 *understanding the layers matters for troubleshooting, programming, and connection to servers
 
 
