@@ -17,7 +17,7 @@
 
 ## **OSI Model**
 * 7 layers
-1. **Physical **- sends bits over the actual media (copper wires/ethernet, fiber optic, radio waves)
+1. **Physical** - sends bits over the actual media (copper wires/ethernet, fiber optic, radio waves)
 2. **Data Link** - defiens how packets get onto the media; handles collisions and confirms the recipient is ready to receive
 3. **Network** - IP addresses of sender/reciever
 4. **Transport** - port numbers tell the receiver what the data is for; sender and receiver need to agree on ports
