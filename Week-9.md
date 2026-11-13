@@ -24,7 +24,7 @@
 > "you can use me as a next hop"
 * RIPv1 uses broadcasts, RIPv2 uses multicast
 * other routers update their tables accordingly
-* tables are sent every 30 seconds
+* tables are sent every 30-60 seconds (RIP's default is 30)
 * routing preference is based on hop count (max 15)
 * lots of updates = very noisy
 * better for smaller, simple networks
