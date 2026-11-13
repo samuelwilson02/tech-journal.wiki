@@ -2,6 +2,14 @@
 ***
 [[VLSM Table]]
 ***
+[[Routing Table]]
+***
+[[Router Commands]]
+***
+[[DHCP DORA]]
+***
+[[Wireless Standards]]
+***
 [[Week 1]]
 ***
 [[Week 2]]
