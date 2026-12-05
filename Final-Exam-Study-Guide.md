@@ -30,8 +30,6 @@
 * Why OSI: common language, isolates problems to a layer, lets vendors interoperate, drives top-down/bottom-up troubleshooting
 * Layer 4 protocols: TCP (reliable, connection-based) and UDP (fast, no handshake) *(added)*
 
-*Sources: [[Week 1|Week 1]], [[OSI Model|OSI Model]], [Lecture: OSI Model](https://champlain.instructure.com/courses/2682962/files/401277651)*
-
 ### Hub
 
 * **Layer 1** (Physical), obsolete
@@ -39,8 +37,6 @@
 * Each NIC keeps or drops the frame based on destination MAC, so most traffic is wasted
 * One collision domain and one broadcast domain for everything plugged in *(added)*
 * Configuration needed: none
-
-*Sources: [[Week 3|Week 3]], [Lecture: LANs & ARP](https://champlain.instructure.com/courses/2682962/files/401277773)*
 
 ### Switch
 
@@ -51,8 +47,6 @@
 * Configuration: none for basic use; VLANs need access/trunk ports (see VLANs)
 * View table: `show mac-address-table`
 
-*Sources: [[Week 3|Week 3]], [[Week 11|Week 11]], [[Lab 10.2|10.2]], [Lecture: LANs & ARP](https://champlain.instructure.com/courses/2682962/files/401277773)*
-
 ### Multilayer (Layer 3) Switch
 
 * Works at **Layer 2 and Layer 3**: switches frames by MAC *and* routes between subnets/VLANs by IP
@@ -60,8 +54,6 @@
 * Configured like a router: give each interface an IP and subnet mask
 * Each end device's default gateway = the IP you set on the switch interface its network uses
 * Faster than a router for internal LAN routing because forwarding is done in hardware *(added)*
-
-*Sources: [[Lab 10.1|10.1]], [Lecture: Intro to VLANs](https://champlain.instructure.com/courses/2682962/files/401278267)*
 
 ### Router
 
@@ -72,8 +64,6 @@
 * Rewrites the MAC header each hop; IP header unchanged
 * Configuration: interface IP + mask, `no shutdown`, routes (static or RIP/OSPF), save with `copy run start`
 * Edge router: last router before the ISP; it is the default route for outside traffic
-
-*Sources: [[Week 5|Week 5]], [[Week 8|Week 8]], [[Lab 8.2|8.2]], [Lecture: Static Routing](https://champlain.instructure.com/courses/2682962/files/401278257)*
 
 ***
 
@@ -89,8 +79,6 @@
 * Find it: `ipconfig /all` ("Physical Address"), Wireshark's Ethernet II header
 
 > **Example: 00-50-73-6C-32-11** — OUI `00-50-73` = Cisco Systems · UID `6C-32-11`
-
-*Sources: [[Lab 2.2|2.2]], [[Week 3|Week 3]], [Lecture: Intro to Addressing](https://champlain.instructure.com/courses/2682962/files/401277631)*
 
 ### IPv4 Address — Network ID and Host ID
 
@@ -109,8 +97,6 @@
 | C | 192–223 | /24 | Small business, home |
 | D/E | 224+ | — | Multicast / research |
 
-*Sources: [[Week 4|Week 4]], [Lecture: Intro to Addressing](https://champlain.instructure.com/courses/2682962/files/401277631), [Lecture: Intro to Subnetting](https://champlain.instructure.com/courses/2682962/files/401277851)*
-
 ### Reserved / Private IP Ranges
 
 | Range | Block | Purpose |
@@ -123,8 +109,6 @@
 
 * Private ranges are not routable on the Internet; **NAT** maps them to public IPs (IPv4 exhaustion)
 * Champlain: public 216.93.144.0/20; labs use 192.168.x.x, wireless uses 172.16.x.x
-
-*Sources: [[Week 6|Week 6]], [[Week 4|Week 4]], [Lecture: Intro to Subnetting](https://champlain.instructure.com/courses/2682962/files/401277851), [Lecture: Net Defense](https://champlain.instructure.com/courses/2682962/files/401277829)*
 
 ### Subnet Mask — Allocating for Hosts
 
@@ -149,8 +133,6 @@
 
 > **Lecture example: 4 campus networks** — Wireless 1,600 → /21 · Central 1,000 → /22 · West 500 → /23 · East 500 → /23. /30 is used for router-to-router links (2 hosts, one per router).
 
-*Sources: [[Week 4|Week 4]], [[Week 6|Week 6]], [[VLSM Table|VLSM Table]], [Lecture: Intro to Subnetting](https://champlain.instructure.com/courses/2682962/files/401277851), [Lecture: More on Subnetting](https://champlain.instructure.com/courses/2682962/files/401278245)*
-
 ### VLSM — Network, Broadcast and Host Ranges
 
 VLSM = different-size subnets carved from one block. Sort largest first, give each the smallest mask that fits, and start each one where the last ended.
@@ -168,8 +150,6 @@ VLSM = different-size subnets carved from one block. Sort largest first, give ea
 * Find a network from any IP: 153.104.19.6/23 → 3rd octet must be even → `153.104.18.0`
 
 > **Source** — This is the "Subnet Design Example" from the More on Subnetting lecture (172.16.0.0, five subnets); the filled-in answers are worked here *(added)*
-
-*Sources: [[Week 6|Week 6]], [[Lab 6.1|6.1]], [[VLSM Table|VLSM Table]], [Lecture: More on Subnetting](https://champlain.instructure.com/courses/2682962/files/401278245)*
 
 ### Wildcard Mask
 
@@ -190,8 +170,6 @@ R1(config)# router ospf 1
 R1(config-router)# network 192.168.1.0 0.0.0.255 area 0
 ```
 
-*Sources: [[Lab 9.2|9.2]]*
-
 ***
 
 ## Switching & Routing
@@ -208,8 +186,6 @@ R1(config-router)# network 192.168.1.0 0.0.0.255 area 0
 
 * Network sizes: PAN < LAN < CAN < MAN < WAN
 
-*Sources: [[Week 2|Week 2]], [Lecture: Topologies](https://champlain.instructure.com/courses/2682962/files/401277765)*
-
 ### MAC Address Tables (Switching)
 
 * Kept by switches: MAC address ↔ switch port (no IPs). Also called CAM or lookup table
@@ -218,8 +194,6 @@ R1(config-router)# network 192.168.1.0 0.0.0.255 area 0
 * Switching = Layer 2 (MAC); routing = Layer 3 (IP)
 * Don't mix up with the **ARP table** (IP ↔ MAC), which hosts and routers keep: `arp -a`
 * Packet Tracer: `show mac-address-table` on the switch
-
-*Sources: [[Week 3|Week 3]], [[Week 9|Week 9]], [[Lab 10.2|10.2]], [Lecture: LANs & ARP](https://champlain.instructure.com/courses/2682962/files/401277773), [Lecture: Static Routing](https://champlain.instructure.com/courses/2682962/files/401278257)*
 
 ### Routing Tables
 
@@ -236,8 +210,6 @@ R1(config-router)# network 192.168.1.0 0.0.0.255 area 0
 | 153.104.8.0 | /21 | WLAN router backbone IP | G0 |
 | 153.104.58.0 | /23 | West router backbone IP | G0 |
 
-*Sources: [[Routing Table|Routing Table]], [[Week 8|Week 8]], [Lecture: Static Routing](https://champlain.instructure.com/courses/2682962/files/401278257), [Lecture: Routing Intro](https://champlain.instructure.com/courses/2682962/files/401278591)*
-
 ### Default Gateway
 
 * The router (or L3 switch) interface a host sends to when the destination is on *another* network
@@ -246,8 +218,6 @@ R1(config-router)# network 192.168.1.0 0.0.0.255 area 0
 * Configured on every host with IP + mask (or handed out by DHCP's `default-router`)
 * Convention in the labs: first usable IP of the subnet, set on the router interface
 * Routers themselves don't need a default gateway; they use a default route
-
-*Sources: [[Week 3|Week 3]], [[Lab 6.1|6.1]], [[Week 8|Week 8]], [Lecture: LANs & ARP](https://champlain.instructure.com/courses/2682962/files/401277773)*
 
 ### Static vs Dynamic Routing
 
@@ -266,8 +236,6 @@ ip route 129.170.60.0 255.255.254.0 153.104.1.2
 ip route 129.170.149.0 255.255.255.0 153.104.1.2
 ```
 
-*Sources: [[Router Commands|Router Commands]], [[Lab 8.1|8.1]], [[Lab 8.2|8.2]], [Lecture: Static Routing](https://champlain.instructure.com/courses/2682962/files/401278257), [Lecture: Dynamic Routing](https://champlain.instructure.com/courses/2682962/files/401278593)*
-
 ### VLANs
 
 * Devices grouped logically so they act like one LAN, even across switches and floors
@@ -276,8 +244,6 @@ ip route 129.170.149.0 255.255.255.0 153.104.1.2
 * Traffic between VLANs must be **routed** (router or Layer 3 switch); each VLAN usually = one IP subnet
 * **Access port**: one VLAN, for end devices · **Trunk port**: many VLANs, switch-to-switch
 * Trunks tag frames with a VLAN ID (IEEE **802.1Q**); IDs must match across switches
-
-*Sources: [[Week 11|Week 11]], [[Lab 11.1|11.1]], [Lecture: Intro to VLANs](https://champlain.instructure.com/courses/2682962/files/401278267)*
 
 ***
 
@@ -289,8 +255,6 @@ ip route 129.170.149.0 255.255.255.0 153.104.1.2
 * The AP uses it to decide whether a client belongs; controls who you can talk to, security and resources
 * SSID ≈ VLAN for wireless; APs often map each SSID to a VLAN
 * More SSIDs per AP = less bandwidth/airtime for each
-
-*Sources: [[Week 12|Week 12]], [[Lab 12.1|12.1]]*
 
 ### Access Point
 
@@ -304,8 +268,6 @@ ip route 129.170.149.0 255.255.255.0 153.104.1.2
 | Thin AP (controller) | Central controller pushes config | Many APs |
 | Cluster | Config on one AP shared to others | A few APs |
 | Controller-less (cloud) | Cloud service (Meraki, Aruba Central) | Growing |
-
-*Sources: [[Week 12|Week 12]], [[Wireless Standards|Wireless Standards]]*
 
 ### Channels, Interference and 802.11 Standards
 
@@ -323,8 +285,6 @@ ip route 129.170.149.0 255.255.255.0 153.104.1.2
 | 802.11ac | 5 | 2014 | 5 GHz *(added)* | 1.3 Gbps+ |
 | 802.11ax | 6 | 2019 | 2.4 + 5 | ~9.6 Gbps *(added)* |
 
-*Sources: [[Wireless Standards|Wireless Standards]], [[Week 12|Week 12]]*
-
 ### WPA2 (Wi-Fi Security)
 
 * Provides **authentication** and **encryption** for Wi-Fi (Confidentiality in CIA)
@@ -332,8 +292,6 @@ ip route 129.170.149.0 255.255.255.0 153.104.1.2
 * **WPA2-Enterprise**: each user logs in with directory credentials (Champ-Student)
 * Encrypts with AES *(added)*
 * Lab 12.1: set SSID, password and security mode on the wireless router
-
-*Sources: [[Wireless Standards|Wireless Standards]], [[Lab 12.1|12.1]], [Lecture: Net Defense](https://champlain.instructure.com/courses/2682962/files/401277829)*
 
 ### DHCP — Dynamic Host Configuration Protocol
 
@@ -359,8 +317,6 @@ ip dhcp pool LAN
 show ip dhcp pool
 ```
 
-*Sources: [[DHCP DORA|DHCP DORA]], [[Week 10|Week 10]], [[Lab 10.4|10.4]], [Lecture: Intro to DHCP](https://champlain.instructure.com/courses/2682962/files/401278221)*
-
 ***
 
 ## Commands
@@ -384,8 +340,6 @@ Ethernet adapter Ethernet0:
 
 Sample output with made-up addresses *(added)*
 
-*Sources: [[Lab 1.1|1.1]], [[Lab 2.2|2.2]], [Lecture: Intro to Addressing](https://champlain.instructure.com/courses/2682962/files/401277631)*
-
 ### ping
 
 * Sends **ICMP echo requests**; replies prove a working path both ways. Windows sends 4
@@ -401,8 +355,6 @@ Reply from 192.168.20.5: bytes=32 time<1ms TTL=127
 ...
 Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
 ```
-
-*Sources: [[Lab 1.1|1.1]], [[Lab 4.2|4.2]], [[Lab 8.2|8.2]]*
 
 ### tracert (traceroute)
 
@@ -421,8 +373,6 @@ Trace complete.
 ```
 
 Sample output; hop addresses made up *(added)*
-
-*Sources: [[Lab 1.1|1.1]], [Lecture: Lab 7-1 Traceroute](https://champlain.instructure.com/courses/2682962/assignments/41709788), [Lecture: Troubleshooting](https://champlain.instructure.com/courses/2682962/files/401277827)*
 
 ### nslookup
 
@@ -443,8 +393,6 @@ Address: 203.0.113.40
 
 Sample output; addresses made up
 
-*Sources: [[Week 1|Week 1]]*
-
 ### Cisco IOS — Modes and Show Commands
 
 | Mode | Prompt | Get there |
@@ -458,8 +406,6 @@ Sample output; addresses made up
 * `show run`, `show ip route`, `show ip route ospf`, `show ip ospf 1`, `show mac-address-table`, `show ip dhcp pool`
 * `no` removes a line · `?` lists options · Tab completes · `exit` goes up a mode · `do show run` from config mode
 
-*Sources: [[Lab 8.1|8.1]], [[Router Commands|Router Commands]], [Lecture: Intro to Cisco IOS](https://champlain.instructure.com/courses/2682962/files/401278113)*
-
 ***
 
 ## Protocols
@@ -472,8 +418,6 @@ Sample output; addresses made up
 * Destination unreachable (type 3) *(added)*
 * Filter in Wireshark with `icmp`; PT simple PDUs are ICMP too
 
-*Sources: [[Lab 2.2|2.2]], [Lecture: Lab 7-1 Traceroute](https://champlain.instructure.com/courses/2682962/assignments/41709788)*
-
 ### ARP (Address Resolution Protocol)
 
 * **Purpose**: find the MAC for a known IP on the local network (NICs only accept their own MAC or broadcast)
@@ -484,8 +428,6 @@ Sample output; addresses made up
 * ARP broadcasts are why networks get split into subnets joined by routers
 * Analogy: asking every house in 05401 "who is 124 Chauncey St?"
 
-*Sources: [[Week 3|Week 3]], [[Lab 3.1|3.1]], [[Lab 10.2|10.2]], [Lecture: LANs & ARP](https://champlain.instructure.com/courses/2682962/files/401277773)*
-
 ### HTTP
 
 * Layer 7 web protocol; **port 80** (HTTPS = 443, encrypted)
@@ -493,8 +435,6 @@ Sample output; addresses made up
 * Lab 10.4: capture HTTP with sniffers between devices; filter for HTTP
 * Plain HTTP is readable by anyone sniffing → HTTPS protects confidentiality
 * L7 firewalls can allow port 80 but block a URL like `/admin.php`
-
-*Sources: [[Lab 10.3|10.3]], [[Lab 10.4|10.4]], [Lecture: Net Defense](https://champlain.instructure.com/courses/2682962/files/401277829), [Lecture: OSI Model](https://champlain.instructure.com/courses/2682962/files/401277651)*
 
 ### RIPv2 (Routing Information Protocol)
 
@@ -513,8 +453,6 @@ R1(config-router)# network 192.168.1.0
 
 Advertise each **directly connected** network.
 
-*Sources: [[Week 9|Week 9]], [[Router Commands|Router Commands]], [[Lab 9.1|9.1]], [Lecture: Dynamic Routing](https://champlain.instructure.com/courses/2682962/files/401278593)*
-
 ### OSPF (Open Shortest Path First)
 
 * Dynamic **IGP**, **link state**; the most popular IGP
@@ -531,8 +469,6 @@ R1# show ip ospf 1
 
 Network statements use a **wildcard mask** and an area number.
 
-*Sources: [[Week 9|Week 9]], [[Lab 9.2|9.2]], [Lecture: Dynamic Routing](https://champlain.instructure.com/courses/2682962/files/401278593)*
-
 ### IGP vs EGP
 
 |   | IGP | EGP |
@@ -543,8 +479,6 @@ Network statements use a **wildcard mask** and an area number.
 
 * Why EGP: scale to huge networks, hierarchy, limit scope of failure, administrative boundaries, policy, connect multiple IGPs
 * IGP types: **distance vector** (RIP: whole table, hop count, noisy) vs **link state** (OSPF: hellos + changes, bandwidth cost)
-
-*Sources: [[Week 9|Week 9]], [Lecture: Dynamic Routing](https://champlain.instructure.com/courses/2682962/files/401278593)*
 
 ***
 
@@ -558,16 +492,12 @@ Network statements use a **wildcard mask** and an area number.
 * DoS methods: resource exhaustion (flood requests, flood a switch with fake MACs), bandwidth exhaustion, spoofing, **amplification** (small spoofed question, big answer: DNS, NTP monlist)
 * Attack steps: reconnaissance (whois via ICANN/ARIN) → probe → exploit
 
-*Sources: [Lecture: Net Defense](https://champlain.instructure.com/courses/2682962/files/401277829)*
-
 ### Firewall
 
 * Controls traffic into and out of a network based on a **ruleset**
 * **Layer 3/4 firewall**: rules on IPs and ports, e.g. allow any → 129.170.20.101 port 80; deny any → 129.170.15.0/24 port 3389
 * **Layer 7 (application) firewall**: inspects the data too, so it can block an app or URL regardless of port (allow HTTP, block Facebook)
 * Other access controls: router ACLs, NAT with private IPs, isolated networks, VPN, secure wireless
-
-*Sources: [Lecture: Net Defense](https://champlain.instructure.com/courses/2682962/files/401277829)*
 
 ### IDS vs IPS
 
@@ -582,8 +512,6 @@ Network statements use a **wildcard mask** and an area number.
 * Palo Alto L7 firewall = firewall + signature IPS + reputation list
 * My final research paper topic
 
-*Sources: [Lecture: Net Defense](https://champlain.instructure.com/courses/2682962/files/401277829)*
-
 ***
 
 ## Packet Tracer
@@ -596,8 +524,6 @@ Network statements use a **wildcard mask** and an area number.
 * Pick a port on each end; match the port you configure (Lab 10.2/12.1 mistakes were wrong ports)
 * Each router-to-router link is its own network, often a /30
 * Hover to see interface info; save .pkt every 5–10 minutes
-
-*Sources: [[Lab 2.1|2.1]], [[Lab 4.2|4.2]], [[Lab 10.3|10.3]], [Lecture: Intro to Packet Tracer](https://champlain.instructure.com/courses/2682962/files/401277761)*
 
 ### Configure Router Interfaces
 
@@ -616,8 +542,6 @@ Router(config-if)# exit
 Router(config)# do copy run start
 ```
 
-*Sources: [[Lab 5.1|5.1]], [[Lab 6.1|6.1]], [[Lab 8.1|8.1]], [Lecture: Intro to Cisco IOS](https://champlain.instructure.com/courses/2682962/files/401278113)*
-
 ### Configure PCs and Host Devices
 
 * PC → **Desktop → IP Configuration**
@@ -625,8 +549,6 @@ Router(config)# do copy run start
 * Or choose **DHCP** when a DHCP pool exists (Lab 10.4, 12.1)
 * Host and gateway must share the same Net ID and mask
 * Test from Desktop → Command Prompt with `ping` / `ipconfig`
-
-*Sources: [[Lab 2.1|2.1]], [[Lab 4.2|4.2]], [[Lab 10.4|10.4]]*
 
 ### PDU vs ping
 
@@ -639,8 +561,6 @@ Router(config)# do copy run start
 * A PDU (Protocol Data Unit) is the general name for a packet at any layer *(added)*
 * First attempts often fail while ARP resolves; wait and resend
 * **Simulation mode** (bottom right) steps through packets one at a time; edit filters to pick protocols
-
-*Sources: [[Lab 4.2|4.2]], [[Lab 8.2|8.2]], [[Lab 10.1|10.1]], [[Lab 10.3|10.3]]*
 
 ### Configure Switch Ports with VLANs
 
@@ -661,8 +581,6 @@ Switch(config-if)# switchport mode trunk
 
 CLI equivalent of the GUI steps *(added)*
 
-*Sources: [[Lab 11.1|11.1]], [[Week 11|Week 11]], [Lecture: Intro to VLANs](https://champlain.instructure.com/courses/2682962/files/401278267)*
-
 ### Configure a Wireless Router and Join a Laptop
 
 * Turn the router on and cable its Internet and Ethernet ports to the right places
@@ -671,8 +589,6 @@ CLI equivalent of the GUI steps *(added)*
 * Laptops use DHCP from the wireless router, so no manual IPs
 * Laptop → Desktop → PC Wireless: create a profile with the SSID and passphrase → connect
 * Test by browsing to the web server's IP
-
-*Sources: [[Lab 12.1|12.1]], [[Week 12|Week 12]]*
 
 ***
 
@@ -691,8 +607,6 @@ CLI equivalent of the GUI steps *(added)*
 
 > **Lecture analogy** — Kitchen light out → other lights work? (house has power) → hypothesis: bulb → swap bulb → fixed.
 
-*Sources: [Lecture: Troubleshooting](https://champlain.instructure.com/courses/2682962/files/401277827), [Lecture: Lab 13-1](https://champlain.instructure.com/courses/2682962/assignments/41709744)*
-
 ### The 6 Troubleshooting Approaches
 
 | Approach | How | Network example |
@@ -706,4 +620,3 @@ CLI equivalent of the GUI steps *(added)*
 
 * Methods can be combined; just never answer "it doesn't work" without a method
 
-*Sources: [Lecture: Troubleshooting](https://champlain.instructure.com/courses/2682962/files/401277827), [Lecture: Lab 13-1](https://champlain.instructure.com/courses/2682962/assignments/41709744)*
