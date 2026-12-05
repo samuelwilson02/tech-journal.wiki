@@ -1,7 +1,5 @@
 # Final Exam Study Guide
 
-Study guide for the NET-150 final, organized by the Final Exam Study Guide topics. Built from my Weeks 1–12 notes, Labs 1.1–12.1, and the Module 1–13 lecture slides. Items marked *(added)* fill gaps that my notes and the slides don't cover.
-
 ## Contents
 * **OSI & Devices:** OSI model (focus 1–4) · Hub · Switch · Multilayer switch · Router
 * **Addresses & Config:** MAC address · OUI & UID · IPv4 · Net ID & Host ID · Private & reserved ranges · Subnet mask & host count · VLSM worked design · Wildcard mask
