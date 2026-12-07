@@ -34,6 +34,14 @@
 
 ***
 
+## Physical Security
+* **Goals** - access control, surveillance, and physical obstacles
+* **Common physical threats** - piggybacking (following someone through a secure door), unauthorized access to areas, social engineering
+* **Mantrap** - two sets of interlocking doors/gates, prevents piggybacking
+* **Gait detection** - identifying someone by their walking pattern
+
+***
+
 ## Where to Implement Security
 * **Perimeter** - physical barriers to prevent outside access (fences, locked doors, guards)
 * **Environmental** - protect systems from natural/physical damage (fire alarms, cooling, backup power)
@@ -53,6 +61,7 @@
 ***
 
 ## IoT and Physical Security
+* **IoT** (Internet of Things) - all the devices that are connected to the internet
 * using IoT devices to monitor physical environments (badge readers, motion detectors, smart locks, cameras, sensors)
 * devices often use faulty network protocols and can have backdoors
 * IoT devices can be vulnerabilities (Mirai botnet 2016, Ring camera logins 2025)
