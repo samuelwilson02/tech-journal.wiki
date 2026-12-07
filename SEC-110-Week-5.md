@@ -50,14 +50,14 @@
   * modern protocols do encryption for us - SSL, TLS, SSH
 * **at rest** - usually symmetric encryption for the whole disk, volume, or file
   * uses **AES** (Advanced Encryption Standard)
-* data being used is expensive to encrypt
+* data in use is expensive to encrypt because it also needs to be accessed
 
 ***
 
 ## Digital Certificates
 * certificates are used by third parties to ensure trusted connections
 * include the public key for the connection
-* signed by a certificate authority (trusted third party)
+* issued and signed by a certificate authority (trusted third party)
 * systems exchange certificates with security protocols (SSL/TLS) during data transit
 
 ***
