@@ -3,11 +3,11 @@
 * lots of personal data is stored in public databases, social media, etc.
 * **OSINT** - searching for public information with intent to harm (a person or an organization)
 * usually starts at the OSINT Framework website (osintframework.com)
-* any type of sense of privacy is gone
+* requires a sense of privacy awareness
 * even if something is "deleted", it might still be indexed somewhere
 * lots of resources (Spokeo, Google) can be used to track down info on people → **PII** (personally identifiable information)
 * Have I Been Pwned - checks if your email or password showed up in a breach
-* not every data breach exposes PII
+* data breaches aren't always harmful, it depends on what's exposed
 
 ***
 
@@ -38,7 +38,7 @@
 ***
 
 ## Hashes
-* **Hash** - an algorithm used to represent a password, reproducible but expensive to guess
+* **Hash** - a one-way algorithm used to represent a password, reproducible but expensive to guess
   * one-way function
 > like a key - easy to produce, hard to replicate
 * the value of a password is that it's easy for the user and hard for the attacker
@@ -46,7 +46,7 @@
 * a small difference in the data = a large difference in the hash
   * "thequickbrownfox" vs "theQuickbrownfox" have completely different hashes
 * hashing lets us store an abstraction of the data, not the real information
-* one-way process to prevent guessing
+* one-way process to prevent guessing and protect integrity
 * **Hash collision** - sometimes two passwords can have the same hash → compromise of integrity
 * **Rainbow table** - a precomputed list of hashes attackers check against
 * **Salts** - a second layer websites use, adding a salt to the user's password complicates the reverse engineering process
